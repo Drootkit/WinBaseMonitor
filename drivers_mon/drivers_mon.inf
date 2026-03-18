@@ -1,0 +1,51 @@
+;
+; drivers_mon.inf
+; INF file for DriversMon kernel driver
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%ManufacturerName%
+DriverVer = 03/16/2026,18.57.31.637
+CatalogFile=drivers_mon.cat
+
+[DestinationDirs]
+DefaultDestDir = 12
+DriversMon_Device_CoInstaller_CopyFiles = 11
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+drivers_mon.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64
+
+[Standard.NTamd64]
+%DriversMon.DeviceDesc%=DriversMon_Device, Root\DriversMon
+
+[DriversMon_Device.NT]
+CopyFiles=DriversMon_Driver_CopyFiles
+
+[DriversMon_Driver_CopyFiles]
+drivers_mon.sys
+
+[DriversMon_Device.NT.Services]
+AddService = DriversMon,%SPSVCINST_ASSOCSERVICE%, DriversMon_Service_Inst
+
+[DriversMon_Service_Inst]
+DisplayName    = %DriversMon.SVCDESC%
+ServiceType    = 1                               ; SERVICE_KERNEL_DRIVER
+StartType      = 3                               ; SERVICE_DEMAND_START
+ErrorControl   = 1                               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\drivers_mon.sys
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+ManufacturerName="DriversMon"
+DiskName = "DriversMon Installation Disk"
+DriversMon.DeviceDesc = "DriversMon Kernel Driver"
+DriversMon.SVCDESC = "DriversMon Kernel Callback Monitor"
